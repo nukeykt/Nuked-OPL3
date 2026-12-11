@@ -1105,8 +1105,8 @@ inline void OPL3_Generate4Ch(opl3_chip *chip, int16_t *buf4)
     int16_t accm;
     uint8_t shift = 0;
 
-    buf4[1] = OPL3_ClipSample(chip->mixbuff[1]);
-    buf4[3] = OPL3_ClipSample(chip->mixbuff[3]);
+    buf4[0] = OPL3_ClipSample(chip->mixbuff[0]);
+    buf4[2] = OPL3_ClipSample(chip->mixbuff[2]);
 
 #if OPL_QUIRK_CHANNELSAMPLEDELAY
     for (ii = 0; ii < 15; ii++)
@@ -1124,14 +1124,14 @@ inline void OPL3_Generate4Ch(opl3_chip *chip, int16_t *buf4)
         out = channel->out;
         accm = *out[0] + *out[1] + *out[2] + *out[3];
 #if OPL_ENABLE_STEREOEXT
-        mix[0] += (int16_t)((accm * channel->leftpan) >> 16);
+        mix[0] += (int16_t)((accm * channel->rightpan) >> 16);
 #else
-        mix[0] += (int16_t)(accm & channel->cha);
+        mix[0] += (int16_t)(accm & channel->chb);
 #endif
-        mix[1] += (int16_t)(accm & channel->chc);
+        mix[1] += (int16_t)(accm & channel->chd);
     }
-    chip->mixbuff[0] = mix[0];
-    chip->mixbuff[2] = mix[1];
+    chip->mixbuff[1] = mix[0];
+    chip->mixbuff[3] = mix[1];
 
 #if OPL_QUIRK_CHANNELSAMPLEDELAY
     for (ii = 15; ii < 18; ii++)
@@ -1140,8 +1140,8 @@ inline void OPL3_Generate4Ch(opl3_chip *chip, int16_t *buf4)
     }
 #endif
 
-    buf4[0] = OPL3_ClipSample(chip->mixbuff[0]);
-    buf4[2] = OPL3_ClipSample(chip->mixbuff[2]);
+    buf4[1] = OPL3_ClipSample(chip->mixbuff[1]);
+    buf4[3] = OPL3_ClipSample(chip->mixbuff[3]);
 
 #if OPL_QUIRK_CHANNELSAMPLEDELAY
     for (ii = 18; ii < 33; ii++)
@@ -1157,14 +1157,14 @@ inline void OPL3_Generate4Ch(opl3_chip *chip, int16_t *buf4)
         out = channel->out;
         accm = *out[0] + *out[1] + *out[2] + *out[3];
 #if OPL_ENABLE_STEREOEXT
-        mix[0] += (int16_t)((accm * channel->rightpan) >> 16);
+        mix[0] += (int16_t)((accm * channel->leftpan) >> 16);
 #else
-        mix[0] += (int16_t)(accm & channel->chb);
+        mix[0] += (int16_t)(accm & channel->cha);
  #endif
-        mix[1] += (int16_t)(accm & channel->chd);
+        mix[1] += (int16_t)(accm & channel->chc);
     }
-    chip->mixbuff[1] = mix[0];
-    chip->mixbuff[3] = mix[1];
+    chip->mixbuff[0] = mix[0];
+    chip->mixbuff[2] = mix[1];
 
 #if OPL_QUIRK_CHANNELSAMPLEDELAY
     for (ii = 33; ii < 36; ii++)
